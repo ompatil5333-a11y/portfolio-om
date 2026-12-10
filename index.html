@@ -598,13 +598,20 @@ body::after{right:-180px;bottom:5%;background:#FFE14D;animation-delay:-5s}
 }
 .v-qr{background:var(--accent-soft)}
 .v-book{background:var(--sun)}
+.v-shop{background:linear-gradient(135deg,var(--accent-soft),var(--sun))}
 
 .project h3{
   font-family:var(--display);font-weight:700;
   font-size:clamp(26px,2.8vw,34px);
   line-height:1.1;letter-spacing:-.025em;
 }
-.project-desc{margin:14px 0 20px;color:var(--muted)}
+.project-desc{margin:14px 0 14px;color:var(--muted)}
+.project-points{
+  margin:0 0 22px;padding-left:18px;list-style:disc;
+  color:var(--muted);font-size:16px;line-height:1.55;
+  display:grid;gap:6px;
+}
+.project-points li::marker{color:var(--accent)}
 .project .chips{margin-bottom:26px}
 .project-links{display:flex;flex-wrap:wrap;gap:12px}
 
@@ -648,6 +655,59 @@ body::after{right:-180px;bottom:5%;background:#FFE14D;animation-delay:-5s}
 .book-status{
   min-height:1.5em;margin-top:10px;
   font-family:var(--display);font-weight:500;font-size:14px;color:var(--muted);
+}
+
+/* VibeBazzar visual (interactive preview) */
+.shop{
+  width:80%;padding:18px;
+  background:var(--surface);
+  border-radius:18px;
+  border:1px solid var(--line);
+}
+.shop-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:12px;
+}
+.shop-brand{
+  font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.02em;
+  color:var(--accent);
+}
+.shop-badges{
+  display:flex;gap:8px;
+  font-family:var(--display);font-size:12px;font-weight:600;color:var(--muted);
+}
+.shop-badges span{
+  padding:4px 8px;border-radius:999px;background:var(--accent-soft);color:var(--ink);
+}
+.shop-search{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 12px;margin-bottom:12px;
+  border:1px solid var(--line);border-radius:10px;background:var(--bg);
+  font-family:var(--display);font-size:13px;color:var(--muted);
+}
+.shop-items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shop-item{
+  padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);
+  display:grid;gap:8px;
+}
+.shop-item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.shop-item-name{font-family:var(--display);font-weight:600;font-size:13px;line-height:1.25}
+.shop-item-price{font-family:var(--display);font-weight:700;font-size:13px;color:var(--accent)}
+.shop-wish{
+  border:0;background:transparent;padding:0;cursor:pointer;
+  font-size:16px;line-height:1;color:var(--muted);transition:transform .15s ease,color .15s ease;
+}
+.shop-wish[aria-pressed="true"]{color:#EA4335;transform:scale(1.15)}
+.shop-add{
+  width:100%;padding:7px 10px;border:1px solid var(--accent);border-radius:8px;
+  background:var(--accent);color:var(--accent-ink);
+  font-family:var(--display);font-weight:600;font-size:12px;cursor:pointer;
+  transition:opacity .2s ease;
+}
+.shop-add:hover{opacity:.9}
+.shop-status{
+  min-height:1.4em;margin-top:10px;
+  font-family:var(--display);font-weight:500;font-size:13px;color:var(--muted);
 }
 
 /* contact */
@@ -764,7 +824,7 @@ main,.footer{position:relative;z-index:1}
   .skill-row{grid-template-columns:1fr;gap:12px}
   .contact-list div{grid-template-columns:1fr;gap:2px}
   .project-visual{aspect-ratio:auto;padding:32px 0}
-  .book{width:88%;padding:18px}
+  .book,.shop{width:88%;padding:18px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -1111,6 +1171,70 @@ main,.footer{position:relative;z-index:1}
         </div>
       </article>
 
+      <!-- Project 3 -->
+      <article class="project">
+        <div class="project-visual v-shop">
+          <div class="shop" role="group" aria-label="VibeBazzar storefront preview">
+            <div class="shop-head">
+              <span class="shop-brand">VibeBazzar</span>
+              <div class="shop-badges">
+                <span>Wishlist <strong id="shop-wish-count">1</strong></span>
+                <span>Cart <strong id="shop-cart-count">0</strong></span>
+              </div>
+            </div>
+            <div class="shop-search" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span>Search products, categories…</span>
+            </div>
+            <div class="shop-items">
+              <div class="shop-item">
+                <div class="shop-item-top">
+                  <span class="shop-item-name">Wireless Audio</span>
+                  <button class="shop-wish" type="button" aria-pressed="true" aria-label="Toggle wishlist for Wireless Audio">♥</button>
+                </div>
+                <span class="shop-item-price">₹1,999</span>
+                <button class="shop-add" type="button" data-item="Wireless Audio">Add to cart</button>
+              </div>
+              <div class="shop-item">
+                <div class="shop-item-top">
+                  <span class="shop-item-name">Smart Watch</span>
+                  <button class="shop-wish" type="button" aria-pressed="false" aria-label="Toggle wishlist for Smart Watch">♡</button>
+                </div>
+                <span class="shop-item-price">₹2,499</span>
+                <button class="shop-add" type="button" data-item="Smart Watch">Add to cart</button>
+              </div>
+            </div>
+            <p class="shop-status" id="shop-status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div>
+          <h3>VibeBazzar Modern E-Commerce Web Application</h3>
+          <p class="project-desc">
+            A responsive e-commerce platform inspired by Amazon and Flipkart,
+            built with Supabase, JavaScript, HTML, and CSS and deployed on Vercel.
+          </p>
+          <ul class="project-points">
+            <li>Developed a responsive e-commerce platform inspired by Amazon and Flipkart.</li>
+            <li>Implemented product browsing, search, cart, and wishlist features.</li>
+            <li>Integrated Supabase for user authentication and database management.</li>
+            <li>Deployed the application using Vercel with a simple, clean UI/UX design.</li>
+            <li>Managed project code using Git and GitHub.</li>
+          </ul>
+          <ul class="chips">
+            <li class="chip"><i class="devicon-supabase-plain colored" aria-hidden="true"></i>Supabase</li>
+            <li class="chip"><i class="devicon-javascript-plain colored" aria-hidden="true"></i>JavaScript</li>
+            <li class="chip"><i class="devicon-html5-plain colored" aria-hidden="true"></i>HTML</li>
+            <li class="chip"><i class="devicon-css3-plain colored" aria-hidden="true"></i>CSS</li>
+            <li class="chip"><i class="devicon-vercel-original" aria-hidden="true"></i>Vercel</li>
+          </ul>
+          <div class="project-links">
+            <a class="btn btn-small btn-primary" href="#">Live demo</a>
+            <a class="btn btn-small" href="https://github.com/ompatil5333-a11y/VibeBazzar" target="_blank" rel="noopener">Source code</a>
+          </div>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
@@ -1350,6 +1474,33 @@ main,.footer{position:relative;z-index:1}
     status.textContent = picked
       ? "Table for 2 booked at " + picked.value + "."
       : "Pick a time first.";
+  });
+})();
+
+
+/* ---------- VibeBazzar preview ---------- */
+(function () {
+  var wishCount = document.getElementById("shop-wish-count");
+  var cartCount = document.getElementById("shop-cart-count");
+  var status = document.getElementById("shop-status");
+  if (!wishCount || !cartCount || !status) return;
+
+  var cart = 0;
+  document.querySelectorAll(".shop-wish").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var active = btn.getAttribute("aria-pressed") === "true";
+      btn.setAttribute("aria-pressed", String(!active));
+      btn.textContent = active ? "♡" : "♥";
+      wishCount.textContent = String(document.querySelectorAll('.shop-wish[aria-pressed="true"]').length);
+    });
+  });
+
+  document.querySelectorAll(".shop-add").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      cart += 1;
+      cartCount.textContent = String(cart);
+      status.textContent = btn.getAttribute("data-item") + " added to cart.";
+    });
   });
 })();
 
