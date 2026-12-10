@@ -665,12 +665,28 @@ body::after{right:-180px;bottom:5%;background:#FFE14D;animation-delay:-5s}
   border:1px solid var(--line);
 }
 .shop-head{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
   margin-bottom:12px;
 }
 .shop-brand{
-  font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.02em;
-  color:var(--accent);
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 11px 5px 6px;border-radius:11px;
+  background:#141923;border:1px solid rgba(255,255,255,.14);
+  font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.02em;
+  color:#FFFFFF;text-decoration:none;
+}
+.shop-brand-icon{
+  width:24px;height:24px;border-radius:7px;background:#FFFFFF;padding:2px;
+  object-fit:contain;flex-shrink:0;
+}
+.shop-brand span{color:#FFB85C}
+.shop-brand small{font-size:12px;font-weight:700;color:#CBD5E1;margin-left:1px}
+.project-title-row{display:flex;align-items:center;gap:12px}
+.project-icon{
+  width:46px;height:46px;border-radius:12px;padding:4px;
+  background:#FFFFFF;border:1px solid var(--line);
+  box-shadow:0 8px 18px rgba(18,23,61,.10);
+  object-fit:contain;flex-shrink:0;
 }
 .shop-badges{
   display:flex;gap:8px;
@@ -1176,7 +1192,10 @@ main,.footer{position:relative;z-index:1}
         <div class="project-visual v-shop">
           <div class="shop" role="group" aria-label="VibeBazzar storefront preview">
             <div class="shop-head">
-              <span class="shop-brand">VibeBazzar</span>
+              <a class="shop-brand" href="https://vibebazzar.vercel.app/" target="_blank" rel="noopener">
+                <img class="shop-brand-icon" src="images/vibe-3d-logo.jpg" alt="VibeBazzar logo">
+                <div>Vibe<span>Bazzar</span><small>.in</small></div>
+              </a>
               <div class="shop-badges">
                 <span>Wishlist <strong id="shop-wish-count">1</strong></span>
                 <span>Cart <strong id="shop-cart-count">0</strong></span>
@@ -1209,7 +1228,10 @@ main,.footer{position:relative;z-index:1}
         </div>
 
         <div>
-          <h3>VibeBazzar Modern E-Commerce Web Application</h3>
+          <div class="project-title-row">
+            <img class="project-icon" src="images/vibe-3d-logo.jpg" alt="VibeBazzar icon">
+            <h3>VibeBazzar Modern E-Commerce Web Application</h3>
+          </div>
           <p class="project-desc">
             A responsive e-commerce platform inspired by Amazon and Flipkart,
             built with Supabase, JavaScript, HTML, and CSS and deployed on Vercel.
@@ -1229,7 +1251,7 @@ main,.footer{position:relative;z-index:1}
             <li class="chip"><i class="devicon-vercel-original" aria-hidden="true"></i>Vercel</li>
           </ul>
           <div class="project-links">
-            <a class="btn btn-small btn-primary" href="#">Live demo</a>
+            <a class="btn btn-small btn-primary" href="https://vibebazzar.vercel.app/" target="_blank" rel="noopener">Live demo</a>
             <a class="btn btn-small" href="https://github.com/ompatil5333-a11y/VibeBazzar" target="_blank" rel="noopener">Source code</a>
           </div>
         </div>
