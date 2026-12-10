@@ -507,7 +507,7 @@ img{display:block;max-width:100%}
   display:grid;place-items:center;min-height:270px;
   border:1px solid var(--line);position:relative;overflow:hidden;
 }
-.v-shop{background:linear-gradient(135deg,rgba(99,120,255,.18),rgba(255,184,92,.16))}
+.v-shop{padding:18px;background:linear-gradient(135deg,rgba(99,120,255,.18),rgba(255,184,92,.16))}
 .v-qr{background:linear-gradient(135deg,var(--accent-soft),rgba(45,212,191,.10))}
 .v-book{background:linear-gradient(135deg,var(--amber-soft),var(--accent-soft))}
 
@@ -534,44 +534,31 @@ img{display:block;max-width:100%}
 .project-points li::marker{color:var(--accent-2)}
 .project-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
 
-/* Interactive Previews inside Projects */
-.shop{
-  width:100%;max-width:410px;padding:18px;
-  background:var(--surface-solid);border:1px solid var(--line-strong);border-radius:16px;
-  box-shadow:var(--shadow-sm);
+/* Interactive & Visual Previews inside Projects */
+.shop-shot{
+  display:block;width:100%;border-radius:14px;overflow:hidden;
+  background:#0D1117;border:1px solid var(--line-strong);
+  box-shadow:0 20px 44px rgba(3,5,15,.38);
+  text-decoration:none;transition:transform .3s ease,box-shadow .3s ease;
 }
-.shop-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.shop-brand{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:5px 11px 5px 6px;border-radius:10px;
-  background:#141923;border:1px solid rgba(255,255,255,.16);
-  font-family:var(--display);font-weight:700;font-size:14px;color:#FFFFFF;text-decoration:none;
+.project-card:hover .shop-shot{transform:translateY(-4px) scale(1.01);box-shadow:0 26px 52px rgba(3,5,15,.45)}
+.shop-shot-bar{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;
+  background:#141923;border-bottom:1px solid rgba(255,255,255,.08);
 }
-.shop-brand-icon{width:24px;height:24px;border-radius:6px;background:#FFFFFF;padding:2px;object-fit:contain}
-.shop-brand span{color:#FFB85C}
-.shop-brand small{font-size:11px;color:#CBD5E1;margin-left:1px}
-.shop-badges{display:flex;gap:6px;font-family:var(--mono);font-size:11px;font-weight:600}
-.shop-badges span{padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
-.shop-search{
-  display:flex;align-items:center;gap:8px;padding:8px 12px;margin-bottom:12px;
-  border:1px solid var(--line);border-radius:10px;background:var(--bg);
-  font-size:12.5px;color:var(--muted);
+.shop-dots{display:inline-flex;gap:5px}
+.shop-dots i{width:8px;height:8px;border-radius:50%;display:block;background:rgba(255,255,255,.22)}
+.shop-dots i:first-child{background:#FF5F56}
+.shop-dots i:nth-child(2){background:#FFBD2E}
+.shop-dots i:nth-child(3){background:#27C93F}
+.shop-url{
+  flex:1;padding:3px 10px;border-radius:6px;
+  background:rgba(255,255,255,.06);color:#CBD5E1;
+  font-family:var(--mono);font-size:11px;text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.shop-items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.shop-item{
-  padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);display:grid;gap:7px;
-}
-.shop-item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
-.shop-item-name{font-family:var(--display);font-weight:600;font-size:13px;line-height:1.25}
-.shop-item-price{font-family:var(--mono);font-weight:600;font-size:13px;color:var(--accent-2)}
-.shop-wish{border:0;background:transparent;padding:0;cursor:pointer;font-size:16px;line-height:1;color:var(--muted);transition:transform .15s,color .15s}
-.shop-wish[aria-pressed="true"]{color:#F43F5E;transform:scale(1.15)}
-.shop-add{
-  width:100%;padding:7px 10px;border:0;border-radius:8px;
-  background:var(--accent);color:#FFFFFF;font-family:var(--display);font-weight:600;font-size:12px;cursor:pointer;
-}
-.shop-add:hover{opacity:.9}
-.shop-status,.book-status{min-height:1.3em;margin-top:9px;font-family:var(--mono);font-size:12px;color:var(--accent-2)}
+.shop-shot img{width:100%;height:auto;display:block;object-fit:cover}
+.book-status{min-height:1.3em;margin-top:9px;font-family:var(--mono);font-size:12px;color:var(--accent-2)}
 
 .qr-card{
   width:180px;aspect-ratio:1;padding:14px;background:#FFFFFF;color:#0F142B;
@@ -732,7 +719,7 @@ img{display:block;max-width:100%}
   .nav-cv{display:none}
   .hero-main,.about-card,.dm-card,.contact-hero-card,.contact-info-card,.exp-card,.edu-card,.project-card{padding:22px}
   .hero-stats{grid-template-columns:1fr}
-  .dm-grid,.shop-items,.social-links{grid-template-columns:1fr}
+  .dm-grid,.social-links{grid-template-columns:1fr}
   .exp-top,.edu-top{flex-direction:column}
   .contact-list div{flex-direction:column;gap:4px}
   .contact-list dd{text-align:left}
@@ -1102,41 +1089,13 @@ img{display:block;max-width:100%}
       <!-- Featured Project: VibeBazzar -->
       <article class="bento-card project-card project-card--featured">
         <div class="project-visual v-shop">
-          <div class="shop" role="group" aria-label="VibeBazzar storefront preview">
-            <div class="shop-head">
-              <a class="shop-brand" href="https://vibebazzar.vercel.app/" target="_blank" rel="noopener">
-                <img class="shop-brand-icon" src="images/vibe-3d-logo.jpg" alt="VibeBazzar logo">
-                <div>Vibe<span>Bazzar</span><small>.in</small></div>
-              </a>
-              <div class="shop-badges">
-                <span>Wishlist <strong id="shop-wish-count">1</strong></span>
-                <span>Cart <strong id="shop-cart-count">0</strong></span>
-              </div>
+          <a class="shop-shot" href="https://vibebazzar.vercel.app/" target="_blank" rel="noopener" aria-label="Open VibeBazzar live demo">
+            <div class="shop-shot-bar" aria-hidden="true">
+              <span class="shop-dots"><i></i><i></i><i></i></span>
+              <span class="shop-url">vibebazzar.vercel.app</span>
             </div>
-            <div class="shop-search" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <span>Search products, categories…</span>
-            </div>
-            <div class="shop-items">
-              <div class="shop-item">
-                <div class="shop-item-top">
-                  <span class="shop-item-name">Wireless Audio</span>
-                  <button class="shop-wish" type="button" aria-pressed="true" aria-label="Toggle wishlist for Wireless Audio">♥</button>
-                </div>
-                <span class="shop-item-price">₹1,999</span>
-                <button class="shop-add" type="button" data-item="Wireless Audio">Add to cart</button>
-              </div>
-              <div class="shop-item">
-                <div class="shop-item-top">
-                  <span class="shop-item-name">Smart Watch</span>
-                  <button class="shop-wish" type="button" aria-pressed="false" aria-label="Toggle wishlist for Smart Watch">♡</button>
-                </div>
-                <span class="shop-item-price">₹2,499</span>
-                <button class="shop-add" type="button" data-item="Smart Watch">Add to cart</button>
-              </div>
-            </div>
-            <p class="shop-status" id="shop-status" aria-live="polite"></p>
-          </div>
+            <img src="images/vibebazzar-preview.jpg" alt="VibeBazzar e-commerce storefront preview showing Big Winter Blast sale, search bar, and categories">
+          </a>
         </div>
 
         <div class="project-body">
@@ -1474,32 +1433,6 @@ img{display:block;max-width:100%}
     status.textContent = picked
       ? "Table for 2 booked at " + picked.value + "."
       : "Pick a time first.";
-  });
-})();
-
-/* ---------- VibeBazzar preview ---------- */
-(function () {
-  var wishCount = document.getElementById("shop-wish-count");
-  var cartCount = document.getElementById("shop-cart-count");
-  var status = document.getElementById("shop-status");
-  if (!wishCount || !cartCount || !status) return;
-
-  var cart = 0;
-  document.querySelectorAll(".shop-wish").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var active = btn.getAttribute("aria-pressed") === "true";
-      btn.setAttribute("aria-pressed", String(!active));
-      btn.textContent = active ? "♡" : "♥";
-      wishCount.textContent = String(document.querySelectorAll('.shop-wish[aria-pressed="true"]').length);
-    });
-  });
-
-  document.querySelectorAll(".shop-add").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      cart += 1;
-      cartCount.textContent = String(cart);
-      status.textContent = btn.getAttribute("data-item") + " added to cart.";
-    });
   });
 })();
 
