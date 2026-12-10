@@ -500,6 +500,69 @@ img{display:block;max-width:100%}
 .facts a{color:var(--accent);text-decoration:none}
 .facts a:hover{text-decoration:underline}
 
+.profile-foot{margin-top:auto;display:grid;gap:10px;padding-top:4px}
+.profile-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pq-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:38px;border-radius:11px;
+  border:1px solid var(--box-border,var(--line));
+  background:var(--box-bg,var(--bg-elev));
+  color:var(--box-icon,var(--ink));
+  font-size:16px;text-decoration:none;
+  transition:transform .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;
+}
+.pq-btn svg{width:16px;height:16px;display:block}
+.pq-btn:hover{
+  transform:translateY(-2px);
+  background:var(--box-hover,var(--accent));
+  border-color:var(--box-hover,var(--accent));
+  color:#FFFFFF;
+  box-shadow:0 8px 18px var(--box-shadow,rgba(99,120,255,.28));
+}
+
+.profile-cta{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 15px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(99,120,255,.18),rgba(45,212,191,.16));
+  border:1px solid rgba(99,120,255,.32);
+  text-decoration:none;color:var(--ink);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.profile-cta::before{
+  content:"";position:absolute;inset:0;width:45%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
+  transform:translateX(-140%) skewX(-18deg);
+  animation:ctaSweep 4.2s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes ctaSweep{
+  0%,55%{transform:translateX(-140%) skewX(-18deg)}
+  100%{transform:translateX(320%) skewX(-18deg)}
+}
+.profile-cta:hover{
+  transform:translateY(-2px);
+  border-color:var(--accent-2);
+  box-shadow:0 12px 24px rgba(45,212,191,.18);
+}
+.profile-cta-left{display:flex;align-items:center;gap:10px;min-width:0}
+.profile-cta-dot{
+  width:9px;height:9px;border-radius:50%;flex-shrink:0;
+  background:var(--accent-2);box-shadow:0 0 0 4px rgba(45,212,191,.22);
+  animation:pulseDot 1.9s ease-in-out infinite;
+}
+.profile-cta-text{
+  font-family:var(--display);font-size:13px;font-weight:700;line-height:1.25;
+}
+.profile-cta-sub{
+  display:block;font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--muted);margin-top:1px;
+}
+.profile-cta-go{
+  flex-shrink:0;padding:6px 10px;border-radius:9px;
+  background:var(--accent);color:#FFFFFF;
+  font-family:var(--display);font-size:12px;font-weight:600;
+}
+
 /* ==========================================================
    ABOUT & HIGHLIGHTS
    ========================================================== */
@@ -1049,6 +1112,26 @@ img{display:block;max-width:100%}
           <div><dt>Status</dt><dd>Freelance &amp; Full-Time</dd></div>
           <div><dt>Email</dt><dd><a href="mailto:ompatil5333@gmail.com">ompatil5333@gmail.com</a></dd></div>
         </dl>
+
+        <div class="profile-foot">
+          <div class="profile-quick" aria-label="Quick contact links">
+            <a class="pq-btn social-link--linkedin" href="https://www.linkedin.com/in/om-patil-833b70344/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="devicon-linkedin-plain" aria-hidden="true"></i></a>
+            <a class="pq-btn social-link--github" href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="devicon-github-original" aria-hidden="true"></i></a>
+            <a class="pq-btn social-link--email" href="tel:+919653128480" aria-label="Call Om Patil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7A2 2 0 0 1 22 16.9z"/></svg></a>
+            <a class="pq-btn social-link--naukri" href="https://www.naukri.com/mnjuser/profile?id=&amp;altresid" target="_blank" rel="noopener" aria-label="Naukri.com"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="6" r="1.8" fill="currentColor"/><path d="M7.5 10.2v8.3M7.5 13.5c0-2.6 2-4.3 4.6-4.3 2.7 0 4.4 1.8 4.4 4.6v4.7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+
+          <a class="profile-cta" href="#contact">
+            <div class="profile-cta-left">
+              <span class="profile-cta-dot" aria-hidden="true"></span>
+              <span class="profile-cta-text">
+                Open to Collaborate
+                <span class="profile-cta-sub">SEO · Dev · BDE Roles</span>
+              </span>
+            </div>
+            <span class="profile-cta-go">Hire Me →</span>
+          </a>
+        </div>
       </aside>
     </div>
 
