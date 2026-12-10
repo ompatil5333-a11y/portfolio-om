@@ -349,6 +349,113 @@ img{display:block;max-width:100%}
 }
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 
+/* Hero Creative Animation Showcase (fills middle space cleanly) */
+.hero-showcase{
+  display:grid;gap:14px;
+  margin-top:4px;
+}
+.hero-marquee{
+  position:relative;overflow:hidden;
+  padding:8px 0;
+  border-radius:14px;
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%);
+}
+.hero-marquee-track{
+  display:flex;align-items:center;gap:10px;width:max-content;
+  animation:heroMarquee 22s linear infinite;
+}
+.hero-marquee:hover .hero-marquee-track{animation-play-state:paused}
+@keyframes heroMarquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+.mq-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 12px;border-radius:999px;
+  background:var(--surface-solid);border:1px solid var(--line);
+  font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--ink);
+  white-space:nowrap;
+}
+.mq-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.mq-pill:nth-child(3n+2) .mq-dot{background:var(--accent-2)}
+.mq-pill:nth-child(3n) .mq-dot{background:var(--accent-3)}
+
+.hero-pulse-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+}
+.pulse-card{
+  padding:14px 16px;border-radius:16px;
+  background:var(--bg-elev);border:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  position:relative;overflow:hidden;
+}
+.pulse-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.pulse-title{
+  font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:-.01em;
+}
+.pulse-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 8px;border-radius:999px;
+  background:var(--teal-soft);color:var(--accent-2);
+  font-family:var(--mono);font-size:10.5px;font-weight:600;
+}
+.pulse-tag i{
+  width:6px;height:6px;border-radius:50%;background:currentColor;display:block;
+  animation:pulseDot 1.8s ease-in-out infinite;
+}
+.pulse-tag--indigo{background:var(--accent-soft);color:var(--accent)}
+
+.growth-svg{width:100%;height:74px;display:block;overflow:visible}
+.growth-area{opacity:.25}
+.growth-line{
+  fill:none;stroke:url(#growthGrad);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:260;stroke-dashoffset:260;
+  animation:drawCurve 2.2s ease-out forwards;
+}
+@keyframes drawCurve{to{stroke-dashoffset:0}}
+.growth-orb{
+  fill:var(--accent-2);
+  filter:drop-shadow(0 0 6px rgba(45,212,191,.85));
+}
+.growth-stages{
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--mono);font-size:10.5px;color:var(--muted);
+}
+.growth-stages span{display:inline-flex;align-items:center;gap:4px}
+.growth-stages b{color:var(--ink);font-weight:600}
+
+.pipe-list{display:grid;gap:7px}
+.pipe-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 10px;border-radius:10px;
+  background:var(--surface-solid);border:1px solid var(--line);
+  font-size:12px;position:relative;overflow:hidden;
+  animation:pipePulse 7.5s ease-in-out infinite;
+}
+.pipe-row:nth-child(2){animation-delay:2.5s}
+.pipe-row:nth-child(3){animation-delay:5s}
+@keyframes pipePulse{
+  0%,30%,100%{border-color:var(--line);transform:translateX(0)}
+  12%,22%{border-color:var(--accent);transform:translateX(3px)}
+}
+.pipe-left{display:flex;align-items:center;gap:8px;min-width:0}
+.pipe-num{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--accent);
+}
+.pipe-name{
+  font-family:var(--display);font-weight:600;font-size:12px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pipe-badge{
+  font-family:var(--mono);font-size:10px;font-weight:600;color:var(--accent-2);
+  flex-shrink:0;
+}
+
 .hero-stats{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
   padding-top:20px;border-top:1px solid var(--line);
@@ -718,7 +825,7 @@ img{display:block;max-width:100%}
   .nav-shell{padding:0 12px}
   .nav-cv{display:none}
   .hero-main,.about-card,.dm-card,.contact-hero-card,.contact-info-card,.exp-card,.edu-card,.project-card{padding:22px}
-  .hero-stats{grid-template-columns:1fr}
+  .hero-stats,.hero-pulse-grid{grid-template-columns:1fr}
   .dm-grid,.social-links{grid-template-columns:1fr}
   .exp-top,.edu-top{flex-direction:column}
   .contact-list div{flex-direction:column;gap:4px}
@@ -808,6 +915,83 @@ img{display:block;max-width:100%}
           </a>
           <a class="btn" href="#projects">Explore Projects</a>
           <a class="btn" href="#contact">Let's Connect</a>
+        </div>
+      </div>
+
+      <div class="hero-showcase" aria-label="Live capabilities showcase">
+        <div class="hero-marquee" aria-hidden="true">
+          <div class="hero-marquee-track">
+            <span class="mq-pill"><span class="mq-dot"></span>On-Page SEO</span>
+            <span class="mq-pill"><span class="mq-dot"></span>Python &amp; PHP</span>
+            <span class="mq-pill"><span class="mq-dot"></span>Supabase Auth</span>
+            <span class="mq-pill"><span class="mq-dot"></span>Google Analytics</span>
+            <span class="mq-pill"><span class="mq-dot"></span>JavaScript ES6</span>
+            <span class="mq-pill"><span class="mq-dot"></span>B2B Outreach</span>
+            <span class="mq-pill"><span class="mq-dot"></span>Keyword Research</span>
+            <span class="mq-pill"><span class="mq-dot"></span>Vercel Edge</span>
+            <span class="mq-pill"><span class="mq-dot"></span>On-Page SEO</span>
+            <span class="mq-pill"><span class="mq-dot"></span>Python &amp; PHP</span>
+            <span class="mq-pill"><span class="mq-dot"></span>Supabase Auth</span>
+            <span class="mq-pill"><span class="mq-dot"></span>Google Analytics</span>
+            <span class="mq-pill"><span class="mq-dot"></span>JavaScript ES6</span>
+            <span class="mq-pill"><span class="mq-dot"></span>B2B Outreach</span>
+            <span class="mq-pill"><span class="mq-dot"></span>Keyword Research</span>
+            <span class="mq-pill"><span class="mq-dot"></span>Vercel Edge</span>
+          </div>
+        </div>
+
+        <div class="hero-pulse-grid">
+          <div class="pulse-card">
+            <div class="pulse-head">
+              <span class="pulse-title">SEO &amp; Growth Curve</span>
+              <span class="pulse-tag"><i></i>LIVE</span>
+            </div>
+            <svg class="growth-svg" viewBox="0 0 220 74" aria-hidden="true">
+              <defs>
+                <linearGradient id="growthGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#6378FF"/>
+                  <stop offset="100%" stop-color="#2DD4BF"/>
+                </linearGradient>
+                <linearGradient id="growthFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.5"/>
+                  <stop offset="100%" stop-color="#6378FF" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path class="growth-area" d="M6 64 C36 60, 52 46, 78 48 C104 50, 122 28, 152 26 C176 24, 194 12, 214 8 L214 70 L6 70 Z" fill="url(#growthFill)"/>
+              <path id="growthPath" class="growth-line" d="M6 64 C36 60, 52 46, 78 48 C104 50, 122 28, 152 26 C176 24, 194 12, 214 8"/>
+              <circle class="growth-orb" r="4">
+                <animateMotion dur="3.6s" repeatCount="indefinite" rotate="auto">
+                  <mpath href="#growthPath"/>
+                </animateMotion>
+              </circle>
+            </svg>
+            <div class="growth-stages">
+              <span><b>01</b> Audit</span>
+              <span><b>02</b> Rank</span>
+              <span><b>03</b> Convert</span>
+            </div>
+          </div>
+
+          <div class="pulse-card">
+            <div class="pulse-head">
+              <span class="pulse-title">Active Builds &amp; Work</span>
+              <span class="pulse-tag pulse-tag--indigo">SYNC</span>
+            </div>
+            <div class="pipe-list">
+              <div class="pipe-row">
+                <span class="pipe-left"><span class="pipe-num">01</span><span class="pipe-name">VibeBazzar Storefront</span></span>
+                <span class="pipe-badge">Vercel</span>
+              </div>
+              <div class="pipe-row">
+                <span class="pipe-left"><span class="pipe-num">02</span><span class="pipe-name">ASTITVAAMS SEO &amp; BDE</span></span>
+                <span class="pipe-badge">Intern</span>
+              </div>
+              <div class="pipe-row">
+                <span class="pipe-left"><span class="pipe-num">03</span><span class="pipe-name">National Steel Growth</span></span>
+                <span class="pipe-badge">SEO</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
