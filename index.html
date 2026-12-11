@@ -358,55 +358,45 @@ img{display:block;max-width:100%}
   position:relative;overflow:hidden;
   padding:12px 16px;
   border-radius:16px;
-  background:linear-gradient(135deg,rgba(99,120,255,.14),rgba(45,212,191,.10) 55%,rgba(255,184,92,.12));
+  background:radial-gradient(circle at 18% 50%,rgba(99,120,255,.20),transparent 52%),
+             radial-gradient(circle at 82% 30%,rgba(45,212,191,.16),transparent 48%),
+             var(--bg-elev);
   border:1px solid var(--line);
   display:flex;align-items:center;justify-content:space-between;gap:14px;
 }
-.scene-svg{width:100%;height:78px;display:block;overflow:visible}
-.ele-body{animation:eleBob 3.2s ease-in-out infinite}
-.ele-ear{transform-box:fill-box;transform-origin:70% 50%;animation:earFlap 2.6s ease-in-out infinite}
-.ele-trunk{transform-box:fill-box;transform-origin:15% 75%;animation:trunkSway 3s ease-in-out infinite}
-@keyframes eleBob{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-2.5px)}
+.scene-svg{width:100%;height:82px;display:block;overflow:visible}
+.art-wave-a{animation:artWaveShift 9s ease-in-out infinite alternate}
+.art-wave-b{animation:artWaveShift 12s ease-in-out infinite alternate-reverse}
+@keyframes artWaveShift{
+  from{transform:translateX(-10px)}
+  to{transform:translateX(10px)}
 }
-@keyframes earFlap{
-  0%,100%{transform:rotate(0deg)}
-  50%{transform:rotate(-8deg)}
+.art-prism{transform-box:fill-box;transform-origin:center;animation:artPrismFloat 5.5s ease-in-out infinite}
+.art-ring{transform-box:fill-box;transform-origin:center;animation:artSpin 18s linear infinite}
+.art-ring--rev{animation-direction:reverse;animation-duration:24s}
+@keyframes artPrismFloat{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-4px) rotate(6deg)}
 }
-@keyframes trunkSway{
-  0%,100%{transform:rotate(0deg)}
-  50%{transform:rotate(-6deg)}
+@keyframes artSpin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
 }
-.bird-a{animation:birdGlideA 7s ease-in-out infinite}
-.bird-b{animation:birdGlideB 8.5s ease-in-out infinite}
-.bird-wing{transform-box:fill-box;transform-origin:center bottom;animation:wingBeat .55s ease-in-out infinite alternate}
-@keyframes birdGlideA{
-  0%,100%{transform:translate(0,0)}
-  50%{transform:translate(22px,-6px)}
+.art-node{animation:artNodePulse 3.2s ease-in-out infinite}
+.art-node--b{animation-delay:1.1s}
+.art-node--c{animation-delay:2.1s}
+@keyframes artNodePulse{
+  0%,100%{transform:translateY(0);opacity:.72}
+  50%{transform:translateY(-4px);opacity:1}
 }
-@keyframes birdGlideB{
-  0%,100%{transform:translate(0,0)}
-  50%{transform:translate(-18px,-5px)}
-}
-@keyframes wingBeat{
-  from{transform:scaleY(1)}
-  to{transform:scaleY(.35)}
-}
-.trend-rise{animation:trendFloat 3.4s ease-in-out infinite}
-.trend-rise--b{animation-delay:1.1s}
-.trend-rise--c{animation-delay:2.1s}
-@keyframes trendFloat{
-  0%,100%{transform:translateY(0);opacity:.78}
-  50%{transform:translateY(-6px);opacity:1}
-}
-.bar-grow{transform-box:fill-box;transform-origin:bottom center;animation:barPulse 2.4s ease-in-out infinite}
-.bar-grow--2{animation-delay:.3s}
-.bar-grow--3{animation-delay:.6s}
-.bar-grow--4{animation-delay:.9s}
-@keyframes barPulse{
-  0%,100%{transform:scaleY(.88)}
-  50%{transform:scaleY(1.06)}
+.art-eq{transform-box:fill-box;transform-origin:bottom center;animation:artEqPulse 2.2s ease-in-out infinite}
+.art-eq--2{animation-delay:.25s}
+.art-eq--3{animation-delay:.5s}
+.art-eq--4{animation-delay:.75s}
+.art-eq--5{animation-delay:1s}
+@keyframes artEqPulse{
+  0%,100%{transform:scaleY(.55)}
+  50%{transform:scaleY(1.08)}
 }
 
 .hero-pulse-grid{
@@ -1113,108 +1103,82 @@ img{display:block;max-width:100%}
         </div>
       </div>
 
-      <div class="hero-showcase" aria-label="Live capabilities showcase">
+      <div class="hero-showcase" aria-label="Studio generative art showcase">
         <div class="hero-scene" aria-hidden="true">
-          <svg class="scene-svg" viewBox="0 0 520 82" fill="none">
+          <svg class="scene-svg" viewBox="0 0 520 84" fill="none">
             <defs>
-              <linearGradient id="eleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#7B8EFF"/>
-                <stop offset="100%" stop-color="#4F63F2"/>
+              <linearGradient id="artWave1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6378FF" stop-opacity="0"/>
+                <stop offset="28%" stop-color="#6378FF" stop-opacity=".75"/>
+                <stop offset="68%" stop-color="#2DD4BF" stop-opacity=".8"/>
+                <stop offset="100%" stop-color="#FFB85C" stop-opacity="0"/>
               </linearGradient>
-              <linearGradient id="barGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-                <stop offset="0%" stop-color="#6378FF"/>
-                <stop offset="100%" stop-color="#2DD4BF"/>
+              <linearGradient id="artWave2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0"/>
+                <stop offset="40%" stop-color="#FFB85C" stop-opacity=".75"/>
+                <stop offset="80%" stop-color="#6378FF" stop-opacity=".7"/>
+                <stop offset="100%" stop-color="#6378FF" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="artPrismFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7B8EFF"/>
+                <stop offset="55%" stop-color="#2DD4BF"/>
+                <stop offset="100%" stop-color="#FFB85C"/>
+              </linearGradient>
+              <linearGradient id="artRibbonFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#6378FF" stop-opacity=".24"/>
+                <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
               </linearGradient>
             </defs>
 
-            <!-- Soft ground shadow & horizon -->
-            <ellipse cx="78" cy="73" rx="34" ry="4.5" fill="#6378FF" fill-opacity=".22"/>
-            <path d="M12 73h496" stroke="#6378FF" stroke-opacity=".16" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 6"/>
+            <!-- Flowing Abstract Aurora Ribbons -->
+            <path class="art-wave-a" d="M-10 56 C70 22, 150 74, 240 42 C330 10, 410 66, 530 28 L530 84 L-10 84 Z" fill="url(#artRibbonFill)"/>
+            <path class="art-wave-a" d="M-10 56 C70 22, 150 74, 240 42 C330 10, 410 66, 530 28" stroke="url(#artWave1)" stroke-width="2.2" stroke-linecap="round"/>
+            <path class="art-wave-b" d="M-10 38 C85 68, 175 14, 275 48 C365 76, 445 20, 530 48" stroke="url(#artWave2)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 5"/>
 
-            <!-- Cute Cartoon Elephant -->
-            <g class="ele-body">
-              <!-- Tail -->
-              <path d="M44 52c-6 1-8 6-6 10" stroke="#5B70F5" stroke-width="2.6" stroke-linecap="round"/>
-              <!-- Legs -->
-              <rect x="52" y="57" width="11" height="14" rx="4.5" fill="#4E62E8"/>
-              <rect x="78" y="57" width="11" height="14" rx="4.5" fill="#4E62E8"/>
-              <!-- Body -->
-              <ellipse cx="70" cy="49" rx="23" ry="16" fill="url(#eleGrad)"/>
-              <ellipse cx="72" cy="52" rx="14" ry="9" fill="#9AA9FF" fill-opacity=".35"/>
-              <!-- Head -->
-              <circle cx="94" cy="41" r="14" fill="url(#eleGrad)"/>
-              <!-- Animated Trunk spraying marketing trends -->
-              <g class="ele-trunk">
-                <path d="M105 42c11 1 18-5 19-14 0-3-3-4-5-2-2 3-5 6-13 6" stroke="#687DFF" stroke-width="7.5" stroke-linecap="round"/>
-                <circle cx="122" cy="26" r="3" fill="#A5B4FC"/>
-              </g>
-              <!-- Flapping Ear -->
-              <g class="ele-ear">
-                <ellipse cx="81" cy="42" rx="10" ry="13" fill="#5468F0" stroke="#A5B4FC" stroke-width="1.3"/>
-                <ellipse cx="81" cy="43" rx="5.5" ry="8" fill="#F9A8D4" fill-opacity=".45"/>
-              </g>
-              <!-- Eye & Happy Smile -->
-              <circle cx="99" cy="37" r="2.2" fill="#0F172A"/>
-              <circle cx="99.7" cy="36.3" r=".8" fill="#FFFFFF"/>
-              <circle cx="95" cy="42" r="2.5" fill="#F472B6" fill-opacity=".45"/>
-            </g>
-
-            <!-- Digital Marketing Trending Burst from Trunk -->
-            <g class="trend-rise">
-              <circle cx="144" cy="24" r="10" fill="#2DD4BF" fill-opacity=".18" stroke="#2DD4BF" stroke-width="1.3"/>
-              <path d="M140 27l3.5-3.5 2.5 2.5 3.5-4.5M147 21.5h2.5V24" stroke="#2DD4BF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </g>
-            <g class="trend-rise trend-rise--b">
-              <circle cx="174" cy="15" r="9" fill="#FFB85C" fill-opacity=".18" stroke="#FFB85C" stroke-width="1.3"/>
-              <path d="M174 19.5s-4-2.6-4-5.2a2.2 2.2 0 0 1 4-1.2 2.2 2.2 0 0 1 4 1.2c0 2.6-4 5.2-4 5.2Z" fill="#FFB85C"/>
-            </g>
-            <g class="trend-rise trend-rise--c">
-              <circle cx="164" cy="37" r="8.5" fill="#6378FF" fill-opacity=".22" stroke="#8FA0FF" stroke-width="1.3"/>
-              <circle cx="163" cy="36" r="2.8" stroke="#A5B4FC" stroke-width="1.4"/>
-              <path d="M165.2 38.2l2.3 2.3" stroke="#A5B4FC" stroke-width="1.4" stroke-linecap="round"/>
-            </g>
-
-            <!-- Flying Cartoon Bird 1 (Teal, carrying Trend Tag) -->
-            <g class="bird-a">
-              <g transform="translate(230,18)">
-                <path class="bird-wing" d="M8 8c-3-7-10-9-13-4 4 1 7 3 9 6" fill="#5EEAD4"/>
-                <ellipse cx="10" cy="10" rx="11" ry="6.5" fill="#2DD4BF"/>
-                <circle cx="19" cy="8" r="5" fill="#2DD4BF"/>
-                <path d="M23.5 7.5l5 1.8-5 1.6Z" fill="#FFB85C"/>
-                <circle cx="20.2" cy="7" r="1.2" fill="#0F172A"/>
-                <path d="M0 10l-7-3 2 4-3 2 8-1Z" fill="#14B8A6"/>
-                <!-- Tiny SEO tag -->
-                <path d="M10 16v5" stroke="#94A3B8" stroke-width="1"/>
-                <rect x="2" y="21" width="24" height="11" rx="4" fill="#0F172A" stroke="#2DD4BF" stroke-width="1.2"/>
-                <text x="14" y="29" text-anchor="middle" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700">SEO</text>
+            <!-- Left Orbital Geometry & Faceted Crystal Art -->
+            <g transform="translate(56,42)">
+              <circle class="art-ring" cx="0" cy="0" r="29" stroke="#6378FF" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="6 5"/>
+              <circle class="art-ring art-ring--rev" cx="0" cy="0" r="21" stroke="#2DD4BF" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="14 6"/>
+              <g class="art-prism">
+                <polygon points="0,-16 14,-4 9,14 -9,14 -14,-4" fill="url(#artPrismFill)" fill-opacity=".28" stroke="url(#artPrismFill)" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M0-16v30M-14-4l14 6 14-6M-9 14l9-12 9 12" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.1" stroke-linejoin="round"/>
               </g>
             </g>
 
-            <!-- Flying Cartoon Bird 2 (Amber, Megaphone vibe) -->
-            <g class="bird-b">
-              <g transform="translate(328,12)">
-                <path class="bird-wing" d="M7 7c-2.5-6-8-7.5-10.5-3 3.2.8 5.8 2.5 7.5 5" fill="#FDE68A"/>
-                <ellipse cx="9" cy="9" rx="9" ry="5.5" fill="#FFB85C"/>
-                <circle cx="16.5" cy="7.5" r="4.2" fill="#FFB85C"/>
-                <path d="M20.2 7l4.2 1.4-4.2 1.3Z" fill="#F97316"/>
-                <circle cx="17.5" cy="6.6" r="1" fill="#0F172A"/>
-                <path d="M0 9l-5.5-2.2 1.5 3.2-2.2 1.6 6.2-.8Z" fill="#F59E0B"/>
-              </g>
+            <!-- Floating Geometric Constellation Nodes -->
+            <g class="art-node">
+              <circle cx="132" cy="24" r="5" fill="#6378FF" fill-opacity=".28" stroke="#8FA0FF" stroke-width="1.4"/>
+              <circle cx="132" cy="24" r="2" fill="#FFFFFF"/>
+            </g>
+            <g class="art-node art-node--b">
+              <rect x="208" y="16" width="12" height="12" rx="3" transform="rotate(45 214 22)" fill="#2DD4BF" fill-opacity=".25" stroke="#2DD4BF" stroke-width="1.4"/>
+            </g>
+            <g class="art-node art-node--c">
+              <path d="M302 18l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2Z" fill="#FFB85C"/>
             </g>
 
-            <!-- Aesthetic Digital Marketing Trending Card (Right Side) -->
-            <g transform="translate(392,10)">
-              <rect x="0" y="0" width="118" height="58" rx="12" fill="#0F172A" fill-opacity=".62" stroke="#6378FF" stroke-opacity=".35" stroke-width="1.2"/>
-              <text x="12" y="16" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">TRENDING</text>
-              <circle cx="102" cy="13.5" r="3" fill="#2DD4BF"/>
-              <!-- Animated Rising Marketing Bars -->
-              <rect class="bar-grow" x="14" y="36" width="10" height="14" rx="3" fill="url(#barGrad)" opacity=".7"/>
-              <rect class="bar-grow bar-grow--2" x="29" y="30" width="10" height="20" rx="3" fill="url(#barGrad)" opacity=".82"/>
-              <rect class="bar-grow bar-grow--3" x="44" y="24" width="10" height="26" rx="3" fill="url(#barGrad)" opacity=".92"/>
-              <rect class="bar-grow bar-grow--4" x="59" y="18" width="10" height="32" rx="3" fill="#FFB85C"/>
-              <!-- Upward Trend Arrow -->
-              <path d="M80 42l10-10 6 5 11-12" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M101 25h6v6" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Center Studio Typography Badge -->
+            <g transform="translate(154,34)">
+              <rect x="0" y="0" width="188" height="28" rx="14" fill="#0F172A" fill-opacity=".58" stroke="#6378FF" stroke-opacity=".35" stroke-width="1.1"/>
+              <circle cx="15" cy="14" r="3.5" fill="#2DD4BF"/>
+              <text x="27" y="17.5" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" letter-spacing="1.1">DESIGN · CODE · GROWTH</text>
+            </g>
+
+            <!-- Right Kinetic Spectrum Art Frame -->
+            <g transform="translate(374,14)">
+              <rect x="0" y="0" width="134" height="56" rx="14" fill="#0F172A" fill-opacity=".58" stroke="#2DD4BF" stroke-opacity=".32" stroke-width="1.2"/>
+              <text x="14" y="17" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600" letter-spacing=".8">CREATIVE PULSE</text>
+              <circle cx="116" cy="14.5" r="2.8" fill="#FFB85C"/>
+              <rect class="art-eq" x="14" y="29" width="7" height="17" rx="3.5" fill="#6378FF"/>
+              <rect class="art-eq art-eq--2" x="26" y="23" width="7" height="23" rx="3.5" fill="#7B8EFF"/>
+              <rect class="art-eq art-eq--3" x="38" y="26" width="7" height="20" rx="3.5" fill="#2DD4BF"/>
+              <rect class="art-eq art-eq--4" x="50" y="20" width="7" height="26" rx="3.5" fill="#5EEAD4"/>
+              <rect class="art-eq art-eq--5" x="62" y="24" width="7" height="22" rx="3.5" fill="#FFB85C"/>
+              <!-- Geometric Mini Diamond Accent -->
+              <g transform="translate(99,35)">
+                <circle cx="0" cy="0" r="12" stroke="#6378FF" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <polygon points="0,-7 7,0 0,7 -7,0" fill="url(#artPrismFill)"/>
+              </g>
             </g>
           </svg>
         </div>
